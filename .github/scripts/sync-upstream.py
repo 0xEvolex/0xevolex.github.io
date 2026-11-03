@@ -29,6 +29,7 @@ def sync(upstream: Path, site: Path) -> None:
     end = html.index(end_marker, start)
     html = html[:start] + attribution + html[end:]
     html = html.replace('</head>', '\t<link rel="stylesheet" href="mirror.css">\n</head>', 1)
+    html = html.replace('<span>Support me!</span>', '<span>Support JellyBitz</span>', 1)
     commit = subprocess.check_output(
         ["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True
     ).strip()
