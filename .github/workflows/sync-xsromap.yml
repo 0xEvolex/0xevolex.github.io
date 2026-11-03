@@ -1,47 +1,65 @@
 name: Sync xSROMap upstream
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 6 * * 1" # Every Monday at 06:00 UTC
+    - cron: "17 6 * * 1" # Every Monday at 06:17 UTC
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout site repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
 
-      - name: Checkout upstream xSROMap
-        uses: actions/checkout@v4
-        with:
-          repository: JellyBitz/xSROMap
-          ref: master
-          path: upstream-xSROMap
+      - name: Fetch upstream xSROMap outside the site
+        run: git clone --depth 1 --branch master https://github.com/JellyBitz/xSROMap.git "$RUNNER_TEMP/upstream-xSROMap"
 
-      - name: Mirror upstream into site root
+      - name: Mirror upstream and retain local attribution
+        run: python3 .github/scripts/sync-upstream.py "$RUNNER_TEMP/upstream-xSROMap" .
+
+      - name: Commit weekly sync record and site changes
         run: |
-          rsync -a --delete \
-            --exclude ".git" \
-            --exclude ".github" \
-            --exclude "upstream-xSROMap" \
-            --exclude "index.html" \
-            upstream-xSROMap/ ./
-          touch .nojekyll
-
-      - name: Commit and push if changes
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets index.html LICENSE .nojekyll .github/upstream-sync.json
+          if ! git diff --cached --quiet; then
             git commit -m "chore(sync): update xSROMap from upstream"
-            git push
-          else
-            echo "No changes to commit"
+            git push origin HEAD:main
           fi
+
+      # GITHUB_TOKEN pushes do not trigger a separate Pages build.
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site only
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp -a assets index.html LICENSE .nojekyll "$RUNNER_TEMP/pages/"
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/pages
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v5

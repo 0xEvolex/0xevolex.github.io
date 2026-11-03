@@ -1,3 +1,39 @@
+# 0xevolex.github.io
+
+Self-hosted mirror of [JellyBitz/xSROMap](https://github.com/JellyBitz/xSROMap)
+(MIT License), served at https://0xevolex.github.io/.
+
+## Automatic updates
+
+`.github/workflows/sync-xsromap.yml` fetches upstream `master` every Monday
+at **06:17 UTC** (07:17 Berlin in winter, 08:17 in summer). It also runs on
+pushes to `main` and can be run manually from GitHub Actions.
+
+The sync replaces `assets/`, `index.html`, and `LICENSE` with upstream files,
+removes obsolete assets, and reapplies `.github/mirror-attribution.html` to the
+upstream HTML. The local avatar at `assets/img/pfp.gif`, this README, repository
+configuration, and `.nojekyll` are preserved. Upstream is cloned into runner
+temporary storage; no submodule is used.
+
+Each run commits `.github/upstream-sync.json` with the upstream revision and
+check time, even when upstream has no changes. This records successful checks
+and keeps the public repository active so GitHub's 60-day inactivity rule
+does not disable the weekly schedule.
+
+The same workflow deploys the static files directly to GitHub Pages because
+pushes made with `GITHUB_TOKEN` do not trigger a separate Pages build.
+Repository **Settings → Pages → Source** must be **GitHub Actions**.
+Failed syncs or a changed upstream sidebar layout fail the workflow visibly.
+
+To check or trigger updates:
+
+```sh
+gh run list --workflow sync-xsromap.yml
+gh workflow run sync-xsromap.yml --ref main
+```
+
+The original upstream README follows.
+
 # xSROMap
 The easy way to explore the [**Silkroad Online**](http://www.joymax.com/silkroad/) world map.
 
