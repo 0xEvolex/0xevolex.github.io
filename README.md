@@ -11,7 +11,11 @@ pushes to `main` and can be run manually from GitHub Actions.
 
 The sync replaces `assets/`, `index.html`, and `LICENSE` with upstream files,
 removes obsolete assets, and reapplies `.github/mirror-attribution.html` to the
-upstream HTML. The local avatar at `assets/img/pfp.gif`, this README, repository
+upstream HTML in place of its author profile. The compact identity block links
+to JellyBitz's original project and identifies Evolex as the mirror host.
+`mirror.css` styles only this block. `mirror-avatar.png` provides a still avatar
+for visitors who prefer reduced motion.
+The local avatar at `assets/img/pfp.gif`, this README, repository
 configuration, and `.nojekyll` are preserved. Upstream is cloned into runner
 temporary storage; no submodule is used.
 

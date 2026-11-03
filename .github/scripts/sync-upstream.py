@@ -20,11 +20,15 @@ def sync(upstream: Path, site: Path) -> None:
         if not (upstream / name).exists():
             raise ValueError(f"Upstream is missing {name}")
     html = (upstream / "index.html").read_text(encoding="utf-8")
-    marker = "\t\t\t\t<!-- sidebar-menu  -->"
-    if marker not in html:
+    start_marker = '\t\t\t\t<div class="sidebar-header">'
+    end_marker = "\t\t\t\t<!-- sidebar-menu  -->"
+    if start_marker not in html or end_marker not in html or "</head>" not in html:
         raise ValueError("Upstream sidebar changed; review attribution placement")
     attribution = (site / ".github/mirror-attribution.html").read_text(encoding="utf-8")
-    html = html.replace(marker, attribution + marker, 1)
+    start = html.index(start_marker)
+    end = html.index(end_marker, start)
+    html = html[:start] + attribution + html[end:]
+    html = html.replace('</head>', '\t<link rel="stylesheet" href="mirror.css">\n</head>', 1)
     commit = subprocess.check_output(
         ["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True
     ).strip()

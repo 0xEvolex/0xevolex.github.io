@@ -39,6 +39,7 @@
 	<link rel="stylesheet" type="text/css" href="assets/js/leaflet/Leaflet.Easy-Button.css">
 	<!-- My style -->
 	<link rel="stylesheet" type="text/css" href="assets/css/main.css">
+	<link rel="stylesheet" href="mirror.css">
 </head>
 <body>
 	<div class="page-wrapper jelly-theme toggled">
@@ -51,34 +52,22 @@
 					<a href="#"><span class="jelly-color">x</span>SROMap</a>
 					<span class="version"><span class="jelly-color">v</span>1.4.0</span>
 				</div>
-				<div class="sidebar-header">
-					<div class="user-pic">
-						<img class="img-responsive img-rounded" src="assets/img/JellyBitz.png"
-							alt="User picture">
-					</div>
-					<div class="user-info">
-						<span class="user-name"><strong>By JellyBitz</strong>
-						</span>
-						<span class="user-role">Engels Quintero</span>
-						<span class="user-status">
-							<i class="fab fa-discord"></i>
-							<span>JellyBitz#7643</span>
-						</span>
-					</div>
-				</div>
-                <!-- Mirror attribution note (local customization) -->
-				<div class="mx-3 my-2">
-					<div class="p-2 text-left" style="font-size: 0.95rem; color: rgb(202, 202, 202)">
-						<img src="assets/img/pfp.gif" alt="Evolex avatar" width="56" height="56" class="rounded-circle mb-2" style="object-fit: cover;">
-						<div style="font-style: italic; line-height: 1.35;">
-							This page is a mirror of
-							<a href="https://github.com/JellyBitz/xSROMap" target="_blank" rel="noopener">JellyBitz’s xSROMap</a>!
-							<br><br>
-							It is hosted here for convenience and appreciation of Jelly’s exceptional work.
+				<section class="mirror-identity" aria-label="About this mirror">
+					<div class="mirror-host">
+						<picture>
+							<source media="(prefers-reduced-motion: reduce)" srcset="mirror-avatar.png">
+							<img class="mirror-avatar" src="assets/img/pfp.gif" alt="Evolex logo" width="44" height="44">
+						</picture>
+						<div>
+							<span class="mirror-name">Evolex</span>
+							<span class="mirror-role">Hosting this mirror</span>
 						</div>
-						<div class="mt-1" style="font-style: normal; opacity: 0.85;">— Evolex</div>
 					</div>
-				</div>
+					<a class="mirror-credit" href="https://github.com/JellyBitz/xSROMap" target="_blank" rel="noopener noreferrer">
+						<span>Map by <strong>JellyBitz</strong></span>
+						<svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</a>
+				</section>
 				<!-- sidebar-menu  -->
 				<div class="sidebar-menu">
 					<ul>
